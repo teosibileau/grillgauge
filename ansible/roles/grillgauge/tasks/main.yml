@@ -146,6 +146,38 @@
     - dashboard_status.stdout_lines is defined
   tags: [dashboard]
 
+- name: Install dashboard-web systemd service
+  template:
+    src: dashboard-web.service.j2
+    dest: /etc/systemd/system/dashboard-web.service
+  notify: restart dashboard-web
+  tags: [dashboard-web]
+
+- name: Enable and start dashboard-web service
+  systemd:
+    name: dashboard-web
+    enabled: yes
+    state: started
+    daemon_reload: yes
+  when: ansible_facts['os_family'] == "Debian"
+  tags: [dashboard-web]
+
+- name: Check dashboard-web service status
+  command: systemctl status dashboard-web --no-pager
+  register: dashboard_web_status
+  changed_when: false
+  failed_when: false
+  when: ansible_facts['os_family'] == "Debian"
+  tags: [dashboard-web]
+
+- name: Display dashboard-web service status
+  debug:
+    msg: "{{ dashboard_web_status.stdout_lines }}"
+  when:
+    - ansible_facts['os_family'] == "Debian"
+    - dashboard_web_status.stdout_lines is defined
+  tags: [dashboard-web]
+
 - name: Configure user dashboard autologin
   blockinfile:
     path: "/home/{{ ansible_user | default('pi') }}/.bashrc"

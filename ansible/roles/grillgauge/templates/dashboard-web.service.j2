@@ -1,0 +1,17 @@
+[Unit]
+Description=GrillGauge Dashboard Web Server
+After=network.target dashboard.service
+Wants=dashboard.service
+Requires=dashboard.service
+
+[Service]
+Type=simple
+User={{ ansible_user | default('root') }}
+WorkingDirectory=/opt/grillgauge
+Environment=PATH=/opt/grillgauge/venv/bin:$PATH
+ExecStart=/opt/grillgauge/venv/bin/grillgauge serve-dashboard --host 0.0.0.0 --port 8001
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

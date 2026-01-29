@@ -20,30 +20,32 @@
     - process-exporter
 
   post_tasks:
-    - name: Verify services are running
-      systemd:
-        name: "{{ item }}"
-        state: started
-        enabled: true
-      loop:
-        - bluetooth
-        - bluetooth-agent
-        - grillgauge
-        - dashboard
-        - prometheus
-        - prometheus-node-exporter
-        - prometheus-process-exporter
-      ignore_errors: true
+     - name: Verify services are running
+       systemd:
+         name: "{{ item }}"
+         state: started
+         enabled: true
+       loop:
+         - bluetooth
+         - bluetooth-agent
+         - grillgauge
+         - dashboard
+         - dashboard-web
+         - prometheus
+         - prometheus-node-exporter
+         - prometheus-process-exporter
+       ignore_errors: true
 
-    - name: Show service status
-      command: systemctl status {{ item }} --no-pager -l
-      loop:
-        - bluetooth
-        - bluetooth-agent
-        - grillgauge
-        - dashboard
-        - prometheus
-        - prometheus-node-exporter
-        - prometheus-process-exporter
-      ignore_errors: true
-      changed_when: false
+     - name: Show service status
+       command: systemctl status {{ item }} --no-pager -l
+       loop:
+         - bluetooth
+         - bluetooth-agent
+         - grillgauge
+         - dashboard
+         - dashboard-web
+         - prometheus
+         - prometheus-node-exporter
+         - prometheus-process-exporter
+       ignore_errors: true
+       changed_when: false

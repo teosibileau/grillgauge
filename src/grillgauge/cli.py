@@ -1,10 +1,13 @@
 import asyncio
 
 import click
+from textual_serve.server import Server
 
 from .dashboard.app import run_dashboard
 from .dashboard.config import DashboardConfig
 from .server import serve_server
+
+HOST_DEFAULT = "127.0.0.1"
 
 
 @click.group()
@@ -15,8 +18,8 @@ def main():
 @main.command()
 @click.option(
     "--host",
-    default="127.0.0.1",
-    help="HTTP server host (127.0.0.1 for localhost only, 0.0.0.0 for all interfaces).",
+    default=HOST_DEFAULT,
+    help="Web server host (127.0.0.1 for localhost, 0.0.0.0 for network access).",
 )
 @click.option("--port", default=8000, type=int, help="HTTP server port.")
 def serve(host: str, port: int):
@@ -61,6 +64,29 @@ def dashboard(prometheus_url: str | None):
 
     # Run the dashboard
     run_dashboard(config=config)
+
+
+@main.command()
+@click.option(
+    "--host",
+    default=HOST_DEFAULT,
+    help="Web server host (127.0.0.1 for localhost, 0.0.0.0 for network access).",
+)
+@click.option("--port", default=8001, type=int, help="Web server port.")
+@click.option("--title", default="GrillGauge Dashboard", help="Browser tab title.")
+def serve_dashboard(host: str, port: int, title: str):
+    """Serve dashboard via web browser using textual-serve.
+
+    Launches the GrillGauge dashboard in a web browser at http://{host}:{port}
+    with identical functionality to the terminal version.
+    """
+    server = Server(
+        command="grillgauge dashboard",  # Launches terminal dashboard
+        host=host,
+        port=port,
+        title=title,
+    )
+    server.serve()
 
 
 if __name__ == "__main__":
