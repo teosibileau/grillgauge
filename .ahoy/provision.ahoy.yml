@@ -107,16 +107,7 @@ commands:
       # Check if needs sudo password
       echo "🚀 Deploying to Raspberry Pi..."
       if grep -q "ask-become-pass" ansible/inventory/production.ini; then
-        cd ansible && ansible-playbook -i inventory/production.ini playbooks/site.yml --ask-become-pass
+        cd ansible && ansible-playbook -i inventory/production.ini playbooks/site.yml --ask-become-pass $@
       else
-        cd ansible && ansible-playbook -i inventory/production.ini playbooks/site.yml
+        cd ansible && ansible-playbook -i inventory/production.ini playbooks/site.yml $@
       fi
-
-  status:
-    usage: Check provisioning status
-    cmd: |
-      echo "📊 === Container Status ==="
-      ahoy docker ps
-      echo ""
-      echo "🔍 === Service Status ==="
-      ahoy docker exec arm64-test systemctl status grillgauge prometheus --no-pager -l || echo "⚠️  Container not running"

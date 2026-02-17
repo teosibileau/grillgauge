@@ -16,3 +16,9 @@
     name: dashboard
     state: restarted
     daemon_reload: yes
+
+- name: restart dashboard-web
+  systemd:
+    name: dashboard-web
+    state: restarted
+    daemon_reload: yes
