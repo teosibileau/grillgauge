@@ -111,12 +111,3 @@ commands:
       else
         cd ansible && ansible-playbook -i inventory/production.ini playbooks/site.yml
       fi
-
-  status:
-    usage: Check provisioning status
-    cmd: |
-      echo "📊 === Container Status ==="
-      ahoy docker ps
-      echo ""
-      echo "🔍 === Service Status ==="
-      ahoy docker exec arm64-test systemctl status grillgauge prometheus --no-pager -l || echo "⚠️  Container not running"

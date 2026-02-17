@@ -24,7 +24,7 @@
   notify:
     - restart bluetooth-agent
     - restart grillgauge
-  tags: [source]
+  tags: [source, dashboard-web]
 
 - name: Copy Python requirements file
   copy:
