@@ -24,7 +24,7 @@
   notify:
     - restart bluetooth-agent
     - restart grillgauge
-  tags: [source, dashboard-web]
+  tags: [source]
 
 - name: Copy Python requirements file
   copy:
@@ -40,10 +40,13 @@
   command: python3 -m venv /opt/grillgauge/venv
   args:
     creates: /opt/grillgauge/venv
+  tags: [source]
+
 - name: Install grillgauge dependencies in virtual environment
   command: /opt/grillgauge/venv/bin/pip install -r /opt/grillgauge/requirements.txt
   args:
     chdir: /opt/grillgauge
+  tags: [source]
 
 - name: Install bluetooth-agent systemd service
   template:

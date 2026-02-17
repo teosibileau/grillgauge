@@ -9,7 +9,7 @@ Type=simple
 User={{ ansible_user | default('root') }}
 WorkingDirectory=/opt/grillgauge
 Environment=PATH=/opt/grillgauge/venv/bin:$PATH
-ExecStart=/opt/grillgauge/venv/bin/grillgauge serve-dashboard --host 0.0.0.0 --port 8001
+ExecStart=/opt/grillgauge/venv/bin/python -m src.grillgauge.cli serve-dashboard --host {{ grillgauge_dashboard_host }} --port {{ grillgauge_dashboard_web_port }} --public-url {{ grillgauge_dashboard_public_url }}
 Restart=on-failure
 RestartSec=5
 

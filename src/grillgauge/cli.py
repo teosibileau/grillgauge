@@ -73,19 +73,28 @@ def dashboard(prometheus_url: str | None):
     help="Web server host (127.0.0.1 for localhost, 0.0.0.0 for network access).",
 )
 @click.option("--port", default=8001, type=int, help="Web server port.")
+@click.option(
+    "--public-url",
+    default=None,
+    help="Public URL for dashboard (auto-detected if not specified).",
+)
 @click.option("--title", default="GrillGauge Dashboard", help="Browser tab title.")
-def serve_dashboard(host: str, port: int, title: str):
+def serve_dashboard(host: str, port: int, public_url: str | None, title: str):
     """Serve dashboard via web browser using textual-serve.
 
     Launches the GrillGauge dashboard in a web browser at http://{host}:{port}
     with identical functionality to the terminal version.
     """
-    server = Server(
-        command="grillgauge dashboard",  # Launches terminal dashboard
-        host=host,
-        port=port,
-        title=title,
-    )
+    d = {
+        "command": "grillgauge dashboard",
+        "host": host,
+        "port": port,
+        "title": title,
+    }
+    if public_url:
+        d["public_url"] = public_url
+
+    server = Server(**d)
     server.serve()
 
 
