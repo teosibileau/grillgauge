@@ -107,7 +107,7 @@ commands:
       # Check if needs sudo password
       echo "🚀 Deploying to Raspberry Pi..."
       if grep -q "ask-become-pass" ansible/inventory/production.ini; then
-        cd ansible && ansible-playbook -i inventory/production.ini playbooks/site.yml --ask-become-pass
+        cd ansible && ansible-playbook -i inventory/production.ini playbooks/site.yml --ask-become-pass $@
       else
-        cd ansible && ansible-playbook -i inventory/production.ini playbooks/site.yml
+        cd ansible && ansible-playbook -i inventory/production.ini playbooks/site.yml $@
       fi
