@@ -1,6 +1,6 @@
 # grillgauge
 
-A CLI tool for monitoring BLE meat probes with support for grillprobeE devices. Designed to run on Raspberry Pi with automated deployment via Ansible.
+A CLI tool for monitoring BLE meat probes with support for grillprobeE devices. Designed to run on Raspberry Pi. Automated deployment via Ansible.
 
 ![GrillGauge Dashboard](.assets/dashboard-screenshot.png)
 
