@@ -1484,7 +1484,7 @@ version = "1.14"
 description = "Python interface to Graphviz"
 optional = false
 python-versions = ">=3.10"
-groups = ["dev"]
+groups = ["docs"]
 files = [
     {file = "pygraphviz-1.14.tar.gz", hash = "sha256:c10df02377f4e39b00ae17c862f4ee7e5767317f1c6b2dfd04cea6acc7fc2bea"},
 ]
@@ -2305,4 +2305,4 @@ propcache = ">=0.2.1"
 [metadata]
 lock-version = "2.1"
 python-versions = "^3.11"
-content-hash = "43423ae8cded1570de85513dfa10902dfce4617b6564f1f3b40d051fa844514d"
+content-hash = "da921805f5a49d6cc5629e301bdeb1adf54e7bf5411887c3bb7c57f272acaf64"
