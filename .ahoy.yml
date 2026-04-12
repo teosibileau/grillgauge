@@ -6,9 +6,12 @@ commands:
     imports:
       - .ahoy/provision.ahoy.yml
   render-diagram:
-    usage: Render architecture diagram PNG
+    usage: Export architecture diagram PNG from tldraw-desktop
     cmd: |
-      echo "🎨 Rendering architecture diagram..."
-      cd .docs && poetry run python architecture.py
-      mv architecture.png ../.assets/
-      echo "✅ Diagram saved to .assets/architecture.png"
+      echo "🎨 Exporting architecture diagram (tldraw-desktop must be running with architecture.tldr open)..."
+      poetry run python .docs/export_architecture.py
+  build-diagram:
+    usage: Populate tldraw-desktop with the architecture diagram
+    cmd: |
+      echo "🧱 Building architecture diagram on the active tldraw-desktop canvas..."
+      poetry run python .docs/build_architecture.py
