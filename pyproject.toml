@@ -31,9 +31,11 @@ ipython = "^9.9.0"
 textual = "^7.4.0"
 httpx = "^0.28.1"
 
+[tool.poetry.group.docs]
+optional = true
 
 [tool.poetry.group.docs.dependencies]
-diagrams = "^0.25.1"
+pygraphviz = "^1.14"
 
 [tool.poetry.scripts]
 grillgauge = "grillgauge.cli:main"
